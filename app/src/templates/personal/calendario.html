@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Mi Calendario{% endblock %}
+{% block content %}
+<h2 class="mb-2"><i class="bi bi-calendar3"></i> Mi Calendario de Asistencia</h2>
+<p class="text-muted mb-4">{{ primer_dia.strftime('%B %Y') }}</p>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="d-flex gap-3 flex-wrap">
+            <span><span class="badge-color verde"></span> Verde = Asistio</span>
+            <span><span class="badge-color rojo"></span> Rojo = Falta</span>
+            <span><span class="badge-color amarillo"></span> Amarillo = Salida a campo</span>
+            <span><span class="badge-color morado"></span> Morado = Permiso aprobado</span>
+            <span><span class="badge-color blanco"></span> Blanco = Sin registro</span>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-bordered text-center calendario-tabla">
+            <thead class="table-dark">
+                <tr>
+                    <th>Lun</th><th>Mar</th><th>Mie</th><th>Jue</th><th>Vie</th>
+                    <th class="text-muted">Sab</th><th class="text-muted">Dom</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set primer_dow = primer_dia.weekday() %}
+                {% set total_dias = (ultimo_dia - primer_dia).days + 1 %}
+                {% set ns = namespace(celda=0, dia=1) %}
+                <tr>
+                {% for i in range(primer_dow) %}
+                    <td></td>
+                    {% set ns.celda = ns.celda + 1 %}
+                {% endfor %}
+                {% for d in range(1, total_dias + 1) %}
+                    {% set fecha_actual = primer_dia.replace(day=d) %}
+                    {% set estado = mapa.get(fecha_actual, '') %}
+                    {% if estado == 'asistio' %}
+                        {% set color = 'dia-verde' %}
+                        {% set emoji = '🟢' %}
+                    {% elif estado == 'falta' %}
+                        {% set color = 'dia-rojo' %}
+                        {% set emoji = '🔴' %}
+                    {% elif estado == 'campo' %}
+                        {% set color = 'dia-amarillo' %}
+                        {% set emoji = '🟡' %}
+                    {% elif estado == 'permiso' %}
+                        {% set color = 'dia-morado' %}
+                        {% set emoji = '🟣' %}
+                    {% else %}
+                        {% set color = 'dia-blanco' %}
+                        {% set emoji = '' %}
+                    {% endif %}
+                    <td class="dia-celda {{ color }}">
+                        <div class="dia-numero">{{ d }}</div>
+                        <div class="dia-emoji">{{ emoji }}</div>
+                    </td>
+                    {% set ns.celda = ns.celda + 1 %}
+                    {% if ns.celda % 7 == 0 and not loop.last %}
+                        </tr><tr>
+                    {% endif %}
+                {% endfor %}
+                {% set restantes = 7 - (ns.celda % 7) %}
+                {% if restantes < 7 %}
+                    {% for i in range(restantes) %}<td></td>{% endfor %}
+                {% endif %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('personal.dashboard') }}" class="btn btn-secondary mt-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Solicitar Permiso{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-file-earmark-text"></i> Solicitar Permiso</h2>
+<div class="card shadow col-md-6">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Fecha inicio</label>
+                <input type="date" name="fecha_inicio" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Fecha fin</label>
+                <input type="date" name="fecha_fin" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Motivo</label>
+                <textarea name="motivo" class="form-control" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-warning w-100">
+                <i class="bi bi-send"></i> Enviar Solicitud
+            </button>
+        </form>
+    </div>
+</div>
+<a href="{{ url_for('personal.dashboard') }}" class="btn btn-secondary mt-3">
+    <i class="bi bi-arrow-left"></i> Volver
+</a>
+{% endblock %}

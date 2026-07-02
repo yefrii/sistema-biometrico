@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Mesa de Partes - Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Panel Mesa de Partes</h2>
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body text-center">
+                <i class="bi bi-people fs-1"></i>
+                <h3 class="mt-2">{{ total_personal }}</h3>
+                <p>Personal Activo</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body text-center">
+                <i class="bi bi-clock-history fs-1"></i>
+                <h3 class="mt-2">{{ permisos_pendientes }}</h3>
+                <p>Permisos Pendientes</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5>Acciones rapidas</h5>
+                <a href="{{ url_for('mesa.usuarios') }}" class="btn btn-outline-primary me-2">
+                    <i class="bi bi-person-plus"></i> Gestionar Usuarios
+                </a>
+                <a href="{{ url_for('mesa.permisos') }}" class="btn btn-outline-warning">
+                    <i class="bi bi-check2-circle"></i> Ver Permisos
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

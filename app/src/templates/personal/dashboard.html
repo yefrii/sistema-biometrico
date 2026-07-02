@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Mi Panel{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-person-circle"></i> Bienvenido, {{ current_user.nombre }}</h2>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar3 fs-1 text-primary"></i>
+                <h5 class="mt-3">Mi Calendario</h5>
+                <p class="text-muted">Ver mis asistencias del mes</p>
+                <a href="{{ url_for('personal.calendario') }}" class="btn btn-primary">
+                    Ver Calendario
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-file-earmark-text fs-1 text-warning"></i>
+                <h5 class="mt-3">Solicitar Permiso</h5>
+                <p class="text-muted">Pedir permiso de salida o falta</p>
+                <a href="{{ url_for('personal.solicitar_permiso') }}" class="btn btn-warning">
+                    Solicitar
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-clock fs-1 text-success"></i>
+                <h5 class="mt-3">Asistencia Hoy</h5>
+                {% if asistencia_hoy %}
+                    <span class="badge bg-success fs-6">{{ asistencia_hoy.estado }}</span>
+                {% else %}
+                    <span class="badge bg-secondary fs-6">Sin registro</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
