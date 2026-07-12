@@ -41,4 +41,47 @@
         </div>
     </div>
 </div>
+
+<h3 class="mt-5 mb-3"><i class="bi bi-card-list"></i> Mi Historial de Permisos</h3>
+<div class="card shadow mb-4">
+    <div class="card-body">
+        {% if mis_permisos %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in mis_permisos %}
+                        <tr>
+                            <td>{{ p.fecha_inicio.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ p.fecha_fin.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ p.motivo }}</td>
+                            <td>
+                                {% if p.estado|lower == 'aprobado' %}
+                                    <span class="badge bg-success"><i class="bi bi-check-circle"></i> Aprobado</span>
+                                {% elif p.estado|lower == 'rechazado' %}
+                                    <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Rechazado</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pendiente</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-3 text-muted">
+                <i class="bi bi-inbox fs-1"></i>
+                <p class="mt-2">Aún no has solicitado ningún permiso.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

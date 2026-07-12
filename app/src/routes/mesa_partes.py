@@ -39,11 +39,27 @@ def usuarios():
 @solo_mesa
 def nuevo_usuario():
     if request.method == 'POST':
+        dni_ingresado = request.form.get('dni')
+        username_ingresado = request.form.get('username')
+
+        # 1. Validar si el DNI ya existe en la base de datos
+        usuario_existente_dni = Usuario.query.filter_by(dni=dni_ingresado).first()
+        if usuario_existente_dni:
+            flash(f'Error: El DNI {dni_ingresado} ya está registrado. Por favor, verifica los datos.', 'danger')
+            return redirect(url_for('mesa.usuarios'))
+
+        # 2. Validar si el nombre de usuario (username) ya existe
+        usuario_existente_user = Usuario.query.filter_by(username=username_ingresado).first()
+        if usuario_existente_user:
+            flash(f'Error: El nombre de usuario "{username_ingresado}" ya existe. Por favor, elige otro.', 'danger')
+            return redirect(url_for('mesa.usuarios'))
+
+        # 3. Si todo está correcto, creamos el usuario
         usuario = Usuario(
             nombre   = request.form.get('nombre'),
             apellido = request.form.get('apellido'),
-            dni      = request.form.get('dni'),
-            username = request.form.get('username'),
+            dni      = dni_ingresado,
+            username = username_ingresado,
             rol      = request.form.get('rol')
         )
         usuario.set_password(request.form.get('password'))
@@ -51,6 +67,7 @@ def nuevo_usuario():
         db.session.commit()
         flash('Usuario creado correctamente', 'success')
         return redirect(url_for('mesa.usuarios'))
+        
     return render_template('mesa_partes/usuarios.html')
 
 @mesa_bp.route('/permisos')

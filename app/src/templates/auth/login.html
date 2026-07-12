@@ -1,29 +1,261 @@
-{% extends 'base.html' %}
-{% block title %}Iniciar Sesion{% endblock %}
-{% block content %}
-<div class="row justify-content-center mt-5">
-    <div class="col-md-4">
-        <div class="card shadow">
-            <div class="card-body p-4">
-                <h3 class="text-center mb-4">
-                    <i class="bi bi-fingerprint fs-1 text-primary"></i><br>
-                    Sistema Biometrico
-                </h3>
-                <form method="POST">
-                    <div class="mb-3">
-                        <label class="form-label">Usuario</label>
-                        <input type="text" name="username" class="form-control" required autofocus>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Caritas Abancay</title>
+    <style>
+        /* =========================================
+           RESET Y FUENTES
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Fondo base oscuro */
+            background-color: #050505;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* =========================================
+           ANIMACIÓN DEL FONDO (ESTRELLAS)
+           ========================================= */
+        .stars, .twinkling {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Usamos un patrón de estrellas ligero y repetitivo */
+        .stars {
+            background: #000 url('https://www.transparenttextures.com/patterns/stardust.png') repeat top center;
+            z-index: 0;
+        }
+
+        .twinkling {
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat top center;
+            z-index: 1;
+            animation: move-twink-back 200s linear infinite; /* Animación lenta */
+            opacity: 0.5;
+        }
+
+        @keyframes move-twink-back {
+            from { background-position: 0 0; }
+            to { background-position: -10000px 5000px; }
+        }
+
+        /* =========================================
+           CONTENEDOR PRINCIPAL DEL LOGIN
+           ========================================= */
+        .login-wrapper {
+            position: relative;
+            z-index: 2; /* Para que esté por encima de las estrellas */
+            display: flex;
+            width: 850px;
+            height: 550px;
+            background-color: transparent;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7); /* Sombra para darle profundidad */
+            overflow: hidden;
+        }
+
+        /* =========================================
+           LADO IZQUIERDO: FORMULARIO
+           ========================================= */
+        .login-form-container {
+            flex: 1;
+            padding: 35px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+        }
+
+        .logo-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-box img {
+            width: 80px; /* Tamaño del logo */
+            margin-bottom: 10px;
+        }
+
+        .logo-box h1 {
+            font-family: 'Georgia', serif;
+            font-size: 32px;
+            color: #000000;
+            font-weight: normal;
+        }
+
+        /* Contenedor de Alertas (Errores de Flask) */
+        .flash-messages {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .flash-message {
+            padding: 10px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+            font-size: 13px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .login-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-group {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000000;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #347bb7;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background-color: #347bb7; /* Color Azul del botón */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #286090;
+        }
+
+        .register-text {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #333333;
+        }
+
+        .register-text a {
+            color: #000000;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           LADO DERECHO: IMAGEN / ILUSTRACIÓN
+           ========================================= */
+        .login-image-container {
+            flex: 1;
+            background-color: rgba(245, 243, 243, 0.2);
+             /* Color de fondo por si no carga la imagen */
+             backdrop-filter: blur(0px);
+             border-left: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .login-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Asegura que la imagen llene la mitad derecha sin deformarse */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="login-wrapper">
+        
+        <div class="login-form-container">
+            <div class="logo-box">
+               <img src="{{ url_for('static', filename='img/logocaritas1.png') }}" alt="Logo Caritas">
+                <h1>Caritas Abancay</h1>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for message in messages %}
+                            <div class="flash-message">{{ message }}</div>
+                        {% endfor %}
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Contrasena</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="bi bi-box-arrow-in-right"></i> Ingresar
-                    </button>
-                </form>
+                {% endif %}
+            {% endwith %}
+
+            <form class="login-form" action="{{ url_for('auth.login') }}" method="POST">
+                
+                <div class="form-group">
+                    <label>USUARIO</label>
+                    <input type="text" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CONTRASEÑA</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">ACCEDER</button>
+
+            </form>
+
+            <div class="register-text">
+                ¿No tienes cuenta? <a href="#">Regístrate</a>
             </div>
         </div>
+
+        <div class="login-image-container">
+            <img src="{{ url_for('static', filename='img/caritas11.png') }}" alt="Ilustración Voluntario y Niño">
+        </div>
+
     </div>
-</div>
-{% endblock %}
+</body>
+</html>

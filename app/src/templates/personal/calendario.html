@@ -7,7 +7,7 @@
 <div class="card shadow mb-4">
     <div class="card-body">
         <div class="d-flex gap-3 flex-wrap">
-            <span><span class="badge-color verde"></span> Verde = Asistio</span>
+            <span><span class="badge-color verde"></span> Verde = Asistió</span>
             <span><span class="badge-color rojo"></span> Rojo = Falta</span>
             <span><span class="badge-color amarillo"></span> Amarillo = Salida a campo</span>
             <span><span class="badge-color morado"></span> Morado = Permiso aprobado</span>
@@ -21,8 +21,8 @@
         <table class="table table-bordered text-center calendario-tabla">
             <thead class="table-dark">
                 <tr>
-                    <th>Lun</th><th>Mar</th><th>Mie</th><th>Jue</th><th>Vie</th>
-                    <th class="text-muted">Sab</th><th class="text-muted">Dom</th>
+                    <th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th>
+                    <th class="text-muted">Sáb</th><th class="text-muted">Dom</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,22 +37,24 @@
                 {% for d in range(1, total_dias + 1) %}
                     {% set fecha_actual = primer_dia.replace(day=d) %}
                     {% set estado = mapa.get(fecha_actual, '') %}
-                    {% if estado == 'asistio' %}
+                    
+                    {% if estado|lower == 'asistio' %}
                         {% set color = 'dia-verde' %}
                         {% set emoji = '🟢' %}
-                    {% elif estado == 'falta' %}
+                    {% elif estado|lower == 'falta' %}
                         {% set color = 'dia-rojo' %}
                         {% set emoji = '🔴' %}
-                    {% elif estado == 'campo' %}
+                    {% elif estado|lower == 'campo' %}
                         {% set color = 'dia-amarillo' %}
                         {% set emoji = '🟡' %}
-                    {% elif estado == 'permiso' %}
+                    {% elif estado|lower == 'permiso' %}
                         {% set color = 'dia-morado' %}
                         {% set emoji = '🟣' %}
                     {% else %}
                         {% set color = 'dia-blanco' %}
                         {% set emoji = '' %}
                     {% endif %}
+                    
                     <td class="dia-celda {{ color }}">
                         <div class="dia-numero">{{ d }}</div>
                         <div class="dia-emoji">{{ emoji }}</div>
